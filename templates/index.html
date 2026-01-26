@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANARIA /// SYSTEM</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Share Tech Mono', monospace;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(0, 50, 0, 0.2) 0%, #000 70%),
+                linear-gradient(0deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            overflow: hidden;
+        }
+
+        /* กล่องหลัก */
+        .cyber-card {
+            background: rgba(0, 20, 0, 0.8);
+            border: 1px solid #0f0;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2), inset 0 0 20px rgba(0, 255, 0, 0.1);
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        /* มุมกรอบสี่ด้าน */
+        .corner {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #0f0;
+            transition: all 0.3s ease;
+        }
+        .tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+        .tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+        .bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+        .br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+        /* Input สไตล์ Hacker */
+        .cyber-input {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #050;
+            color: #0f0;
+            font-family: 'Share Tech Mono', monospace;
+            transition: 0.3s;
+        }
+        .cyber-input:focus {
+            outline: none;
+            border-color: #0f0;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            text-shadow: 0 0 5px #0f0;
+        }
+
+        /* ปุ่มกด */
+        .cyber-btn {
+            background: #000;
+            border: 1px solid #0f0;
+            color: #0f0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: #0f0;
+            transition: 0.3s;
+            z-index: -1;
+        }
+        .cyber-btn:hover {
+            color: #000;
+            box-shadow: 0 0 20px #0f0;
+        }
+        .cyber-btn:hover::before {
+            left: 0;
+        }
+        .cyber-btn:disabled {
+            border-color: #555;
+            color: #555;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* เอฟเฟกต์ Glitch สำหรับหัวข้อ */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { text-shadow: -2px 3px 0 red, 2px -3px 0 blue; }
+            100% { text-shadow: 2px -3px 0 red, -2px 3px 0 blue; }
+        }
+
+        /* เส้นสแกนวิ่งลงมา */
+        .scanline {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: rgba(0, 255, 0, 0.3);
+            opacity: 0.5;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 50;
+        }
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="scanline"></div>
+
+    <div class="cyber-card w-full max-w-md p-8 rounded-sm">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold glitch mb-2 tracking-widest">PLANARIA</h1>
+            <div class="flex justify-center items-center gap-2 text-xs opacity-70">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+
+        <form id="attackForm" class="space-y-6">
+            
+            <div class="relative group">
+                <label class="block text-xs mb-1 opacity-80 group-hover:text-green-300 transition">TARGET NUMBER (TH)</label>
+                <input type="tel" id="phone" placeholder="08XXXXXXXX" required pattern="[0-9]{10}" maxlength="10"
+                    class="cyber-input w-full px-4 py-3 text-xl text-center tracking-[0.2em] rounded-sm placeholder-green-900/50">
+            </div>
+
+            <div class="relative group">
+                <label class="block text-xs mb-1 opacity-80 group-hover:text-green-300 transition">PACKET LOAD (MAX 200)</label>
+                <input type="number" id="amount" placeholder="AMOUNT" required min="1" max="200"
+                    class="cyber-input w-full px-4 py-3 text-xl text-center rounded-sm placeholder-green-900/50">
+            </div>
+
+            <button type="submit" id="submitBtn" 
+                class="cyber-btn w-full py-4 mt-4 font-bold rounded-sm text-lg">
+                [ INITIATE ATTACK ]
+            </button>
+
+        </form>
+
+        <div id="statusArea" class="mt-6 border-t border-green-900/50 pt-4 hidden">
+            <div class="text-xs uppercase opacity-50 mb-2">System Log:</div>
+            <div id="statusMsg" class="font-mono text-sm"></div>
+        </div>
+        
+        <div class="mt-8 text-center text-[10px] opacity-30 tracking-widest">
+            SECURE CONNECTION // ENCRYPTED
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('attackForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phone').value;
+            const amount = document.getElementById('amount').value;
+            const btn = document.getElementById('submitBtn');
+            const statusArea = document.getElementById('statusArea');
+            const statusMsg = document.getElementById('statusMsg');
+
+            // UI Loading State
+            btn.disabled = true;
+            btn.innerHTML = "PROCESSING... <span class='animate-pulse'>///</span>";
+            statusArea.classList.remove('hidden');
+            statusMsg.innerHTML = `<span class="text-yellow-400">CONNECTING TO API GATEWAY...</span>`;
+
+            try {
+                // ส่งข้อมูลไปที่ app.py
+                const response = await fetch('/api/attack', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ phone: phone, amount: amount })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // สำเร็จ
+                    statusMsg.innerHTML = `
+                        <div class="text-green-400 font-bold">> SUCCESS</div>
+                        <div class="opacity-80 mt-1">${data.message}</div>
+                    `;
+                    // Reset ฟอร์มหลังส่งเสร็จ
+                    document.getElementById('attackForm').reset();
+                } else {
+                    // Error จาก Server (เช่น ใส่เลขผิด)
+                    statusMsg.innerHTML = `
+                        <div class="text-red-500 font-bold">> ERROR</div>
+                        <div class="opacity-80 mt-1">${data.message}</div>
+                    `;
+                }
+
+            } catch (error) {
+                // Error จากการเชื่อมต่อ
+                statusMsg.innerHTML = `<span class="text-red-600 font-bold">>> CONNECTION REFUSED <<</span>`;
+            } finally {
+                // คืนค่าปุ่มกด
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = "[ INITIATE ATTACK ]";
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
